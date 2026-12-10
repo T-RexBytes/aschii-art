@@ -1,0 +1,3 @@
+numpy>=1.24
+Pillow>=10
+# also required on PATH: ffmpeg + ffprobe (any recent build)

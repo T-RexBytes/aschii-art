@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# media: this repo tracks code only
+input/
+work/
+/*.webm
+/*.mp4
+output/*.mp4
+output/*.gif
+output/*.webm
+output/*.png
+output/*.jpg
+
+# local
+.venv/
+venv/
+.vscode/
+.idea/
