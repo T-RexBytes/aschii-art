@@ -16,6 +16,7 @@ output/
 # Track finished artwork and its scripts; ignore other files in these folders.
 /christmas-cat/*
 !/christmas-cat/christmas-cat_ascii.gif
+!/christmas-cat/refine_cat.py
 /christmas-tree/*
 !/christmas-tree/christmas-tree_ascii-deluxe.gif
 !/christmas-tree/christmas-tree_ascii-deluxe.mp4
