@@ -46,3 +46,13 @@ python src\image_to_ascii.py input\photo.jpg output\photo_ascii.gif --cols 180
 Output: 800×800 looping GIF (36 frames by default) — a smooth band of light
 flows left to right while the art hovers over its own glow, so it is never a
 frozen frame.
+
+## License
+
+Code (the Python converters and generators) is licensed under the
+[MIT License](LICENSE-MIT).
+
+Artwork (the GIFs and MP4s in the artwork folders) is licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0).
+You may share and adapt it, including commercially, as long as you give
+appropriate credit to T-RexBytes.
