@@ -23,6 +23,7 @@ output/
 !/christmas-tree/tree_to_ascii.py
 christmas-tree-scene/
 chistmas-bear/chistmas-bear.jpg
+/snowman/chirstmas-snowman.jpg
 
 # local tooling
 .venv/
