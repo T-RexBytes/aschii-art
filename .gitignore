@@ -2,18 +2,16 @@
 __pycache__/
 *.py[cod]
 
-# media: this repo tracks code only
+# media & scratch: this repo tracks code only, never footage or renders
 input/
 work/
+currents-cover/
+output/
 /*.webm
 /*.mp4
-output/*.mp4
-output/*.gif
-output/*.webm
-output/*.png
-output/*.jpg
+/*.mkv
 
-# local
+# local tooling
 .venv/
 venv/
 .vscode/
