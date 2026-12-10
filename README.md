@@ -9,9 +9,12 @@ double glow. Video renders are silent — no audio track.
 ## GIF Showcase
 
 <p align="center">
-  <a href="currents-cover/" title="Currents Cover"><img src="currents-cover/currents-cover_preview.gif" width="175" alt="Currents Cover"></a>
-  <a href="christmas-cat/" title="Christmas Cat"><img src="christmas-cat/christmas-cat_ascii.gif" width="175" alt="Christmas Cat"></a>
-  <a href="christmas-tree/" title="Christmas Tree"><img src="christmas-tree/christmas-tree_ascii-deluxe.gif" width="175" alt="Christmas Tree"></a>
+  <a href="currents-cover/" title="Currents Cover"><img src="currents-cover/currents-cover_preview.gif" width="31%" alt="Currents Cover"></a>
+  <a href="christmas-cat/" title="Christmas Cat"><img src="christmas-cat/christmas-cat_ascii.gif" width="31%" alt="Christmas Cat"></a>
+  <a href="christmas-tree/" title="Christmas Tree"><img src="christmas-tree/christmas-tree_ascii-deluxe.gif" width="31%" alt="Christmas Tree"></a>
+</p>
+<p align="center">
+  <a href="snowman/" title="Snowman: Winter Postcard"><img src="snowman/snowman-winter-postcard.gif" width="31%" alt="Snowman: Winter Postcard"></a>
 </p>
 
 Each artwork folder holds its animated GIF. Video artworks also include the
@@ -55,3 +58,9 @@ Output: a 13-second, 1080×1080 silent scene at 30 fps. Use
 For a staged reveal based on the original Christmas tree footage, use
 `python christmas-tree/tree_to_ascii.py input/tree.mp4 output/source-tree.mp4`.
 That converter's crop and masking are tuned to that clip.
+
+Snowman winter postcard (uses a local copy of the reference photo):
+
+```
+python snowman/snowman_scene.py --input input/snowman.jpg --output output/snowman.gif
+```
