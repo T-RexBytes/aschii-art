@@ -4,7 +4,7 @@
 Pipeline: ffmpeg pipe (decode) -> per-cell colour/luma grids (NumPy)
 -> glyph pick: brightness fill ramp vs Sobel-slope strokes (- / | \\)
 -> glyph-atlas blit x cell colour tint x fine-detail inner shading
--> double-layer glow -> ffmpeg pipe (H.264 + AAC encode).
+-> double-layer glow -> ffmpeg pipe (silent H.264 encode).
 
 Technique: glyph atlas, slope-based strokes, density ramp, inner shading, double glow.
 Requires: numpy, Pillow, ffmpeg on PATH.
@@ -29,8 +29,7 @@ def probe(path):
                           "-of", "json", str(path)], capture_output=True, text=True, check=True)
     v = next(s for s in json.loads(out.stdout)["streams"] if s["codec_type"] == "video")
     fps = eval(v["avg_frame_rate"])  # e.g. "30/1"
-    has_audio = any(s["codec_type"] == "audio" for s in json.loads(out.stdout)["streams"])
-    return v["width"], v["height"], fps, has_audio
+    return v["width"], v["height"], fps
 
 
 def decode_frames(path, w, h):
@@ -312,10 +311,10 @@ def main():
     ap.add_argument("--tag", default="")
     a = ap.parse_args()
 
-    src_w, src_h, fps, has_audio = probe(a.input)
+    src_w, src_h, fps = probe(a.input)
     r = Renderer(a.cols, a.mode, a.width, a.height, a.ema, a.glow, a.inner, a.sat, a.edge_pct,
                  a.sample, a.bright, a.text_boost, a.corner_text, a.colour_mode, a.gamma)
-    print(f"source {src_w}x{src_h} @{fps:g}fps audio={has_audio} | grid {r.cols}x{r.rows} cells {r.cw}x{r.ch}px | canvas {a.width}x{a.height} | mode={a.mode}")
+    print(f"source {src_w}x{src_h} @{fps:g}fps (silent output) | grid {r.cols}x{r.rows} cells {r.cw}x{r.ch}px | canvas {a.width}x{a.height} | mode={a.mode}")
 
     if a.still:
         times = [float(t) for t in a.still.split(",")]
@@ -343,13 +342,10 @@ def main():
     lo, hi = np.percentile(np.concatenate(samples), 1), np.percentile(np.concatenate(samples), 99)
     print(f"contrast lo={lo:.3f} hi={hi:.3f}")
 
-    # pass 2: render -> encode pipe (audio re-encoded to AAC from source)
+    # pass 2: render -> encode pipe (silent by rule: never map audio)
     enc = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{a.width}x{a.height}", "-r", str(fps), "-i", "-"]
-    if has_audio:
-        enc += ["-i", str(a.input), "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k"]
-    else:
-        enc += ["-map", "0:v"]
+    enc += ["-map", "0:v"]
     enc += ["-c:v", "libx264", "-preset", "medium", "-crf", str(a.crf),
             "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-shortest", str(a.output)]
     p = subprocess.Popen(enc, stdin=subprocess.PIPE)
