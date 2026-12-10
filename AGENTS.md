@@ -8,9 +8,10 @@ changing code. The converter is a single file: `src/video_to_ascii.py`.
 1. **Output stays 1:1.** Canvas is square (1080x1080 by default). Cell pixel
    aspect is fixed at 9x14, so `rows = round(cols * 9/14)` for a square source;
    padding/cropping to the canvas happens once, at the end.
-2. **Code only in git.** Source videos, renders, previews and scratch files
-   must never be committed. They live in git-ignored folders (`input/`,
-   `currents-cover/`, `work/`). The repo is public and code-only by design.
+2. **Code only in git — one exception.** Source videos, full renders and scratch
+   files must never be committed; they live in git-ignored folders
+   (`input/`, `currents-cover/`, `work/`). The sole exception is the small
+   preview GIF in `currents-cover/`, which is tracked so the README can show it.
 3. **Original code only.** Techniques may be borrowed and reimplemented; another
    project's source must never be copied or pasted in. Licence terms of any
    reference project must be checked before using its output.

@@ -6,6 +6,8 @@ One glyph per cell, chosen by brightness, with slope-matched stroke characters
 on edges, vivid per-cell colour, inner shading inside the glyphs, a soft
 double glow, and the original audio.
 
+[![ASCII preview](currents-cover/currents-cover_preview.gif)](currents-cover/currents-cover_preview.gif)
+
 ```
 video.mp4 ──ffmpeg──► raw frames ──► character grid ──► glyph atlas ──► ffmpeg ──► ascii.mp4
                                       (numpy)            (Pillow)
@@ -74,7 +76,7 @@ source's own colour, inside the automatically detected bounding boxes.
 ```
 src\video_to_ascii.py   the converter (this is the whole project)
 input\                  source videos        (git-ignored)
-currents-cover\         finished renders     (git-ignored)
+currents-cover\         finished renders (preview GIF tracked; MP4 local only)
 ```
 
 See `AGENTS.md` for the full technique notes and working rules.
