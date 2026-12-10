@@ -6,7 +6,7 @@ One glyph per cell, chosen by brightness, with slope-matched stroke characters
 on edges, vivid per-cell colour, inner shading inside the glyphs, a soft
 double glow. Output is silent — renders contain no audio track.
 
-## Artworks
+## GIF Showcase
 
 <table>
   <tr>
