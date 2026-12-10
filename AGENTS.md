@@ -1,7 +1,10 @@
 # AGENTS.md — working rules & technique notes
 
 Instructions for any agent or developer continuing this project. Read before
-changing code. The converter is a single file: `src/video_to_ascii.py`.
+changing code. Two converters, both thin wrappers over one renderer:
+
+- `src/video_to_ascii.py` — video in, silent MP4 out (holds `Renderer`).
+- `src/image_to_ascii.py` — picture in, animated looping GIF out.
 
 ## Hard rules
 
@@ -128,6 +131,90 @@ bright corner words are drawn as real typography:
 - Probe first (`ffprobe`) for width/height/fps; fps comes from
   `avg_frame_rate`, not an assumption.
 
+### 9. Picture converter (`src/image_to_ascii.py` → animated GIF)
+
+- Centre-crop to a square first (cells are 9x14; a non-square picture would
+  stretch). Contrast lo/hi come from that picture's own luminance percentiles.
+- Render once per frame with `Renderer.render(..., phase=0..1)`. Phase drives
+  two things, both periodic in `phase` so the loop closes seamlessly:
+  - **laminar flow, left → right:** `f = x/gw - phase - 0.15*(y/gh)`, then
+    `art *= 0.84 + 0.30*(0.5+0.5*sin(2πf))**2`. One smooth band crosses the
+    picture per loop; the small row term shears it slightly so the layers slide
+    past each other instead of wiping flat. No random twinkles — randomness
+    reads as turbulence, which is the opposite of laminar.
+  - **hover:** the whole art plate is pasted at
+    `dy = round(hover * sin(2π*phase))` px on black (`--hover 14`), so the
+    picture floats over its own glow. Kept vertical only; a horizontal drift
+    fights the flow.
+  - glow breathing is a gentle `0.88 + 0.24*(0.5+0.5*sin(2π*phase))` multiplier —
+    subtle, so it does not compete with the flow.
+- Trim ~0.4% off each edge (`square(trim=0.004)`): screenshot sources often
+  carry a 1–2 px white border, which the glow turns into a bright side line.
+- GIF writing: **one palette for the whole loop** (quantise a 3-frame montage,
+  then `quantize(palette=pal)` each frame). Per-frame palettes make the glow
+  flicker. `loop=0`, `disposal=1`, duration rounded to 10 ms.
+- Defaults that work for a bright, detailed photo: `--cols 180 --sat 2.5
+  --bright 1.12 --gamma 1.36 --edge-pct 91 --frames 36 --fps 15 --size 800
+  --hover 14`.
+
+### 10. Tree converter (`christmas-tree/tree_to_ascii.py` — staged decoration reveal)
+
+- One representative frame (`--time`, default 3 s) supplies all detail. The
+  foliage silhouette is derived per row (candidate foliage/hot pixels inside
+  an expanding cone prior, robust percentile extents, median+mean smoothing,
+  clipped to a cone envelope), then everything outside it becomes dark.
+- Decorations are classified from the real pixels: lights (bright, low
+  saturation), red (incl. shadowed bow folds: `R>G+20, R>B+14, 10<lum<130`),
+  gold, other highlights, and the star above the foliage. A plain tree is
+  built by normalized-blur inpainting the dilated decoration masks; the
+  original pixels are kept everywhere else.
+- Reveal order, all with a short brightness pulse on the newest pixels:
+  1. **Lights spiral bottom → top:** each light pixel gets a helical score
+     `(h*TURNS + (asin(q)+pi)/2pi)/(TURNS+1)` where `h` is height (0 bottom)
+     and `q` is horizontal offset normalized by the silhouette half-width.
+     The leading edge is a helix wrapping 3 times; newest lights flare
+     (`exp(-age*3.5)`) and then twinkle gently.
+  2. **Baubles one after another:** connected components (5 px grid BFS) of
+     small red/gold/other ornaments, ordered bottom → top, each popping
+     centre-out over ~0.22 s.
+  3. **Bows:** large red components, bottom → top, centre-out over 0.35 s.
+  4. **Star last**, centre-out with an extra warm lift so the thin outline
+     survives ASCII sampling.
+- Timeline (9 s @ 30 fps): fade-in 0–0.8 s, lights 0.8–4.0 s, baubles
+  4.0–6.2 s, bows 6.2–7.8 s, star 7.8–8.4 s, hold/twinkle to 9 s.
+- Night-photo exposure that works: `--sat 1.9 --bright 1.9 --gamma 1.0
+  --glow 1.25 --edge-pct 90 --cols 180`. The crop is fitted to the square
+  canvas with a 30 px margin so the star never touches the edge, on a
+  near-black gradient (keep it dark enough that margins stay glyph-free).
+- Verify: ffprobe (video only), stage stills at 0.5/2/3.5/5/6.5/8.8 s
+  (plain → lights climbing → baubles → bows → star), final luma/chroma vs
+  the source frame.
+
+### 11. Scene generator (`christmas-tree/tree_scene.py` — procedural animated tree)
+
+- The Deluxe scene is the current generator. Its fir uses 34 drooping branch
+  whorls arranged into seven overlapping skirts, plus a dark inner cone.
+- The tree stands on a black background from frame 1 — no growth, no mask,
+  no photo. Everything is glyphs: points are stamped into a 90x57
+  character/tint grid (depth-sorted; the front branch wins) and composited
+  through the shared glyph atlas + double glow.
+- The tree's near face turns left to right. An opening emerald sweep
+  lights the branches while 440 depth-layered snowflakes fall.
+- The four-turn garland climbs bottom to top, with a moving gold highlight
+  and a red-orange border. Larger baubles appear behind its leading edge.
+- Trunk: a flared brown stump shaded across its width, with vertical grain
+  and knots. Front branches can cross it.
+- The star flashes white, scatters falling sparks, and settles to gold. The
+  flash also lights the upper foliage.
+- Four shaded gift boxes bounce in left to right after the star, clear of the
+  trunk.
+- Timeline (13 s @ 30 fps): tree + snow + spin from 0, lights 1.0–7.2 s,
+  giant star 7.7 s, gifts 9.2–11.0 s, hold to 13 s.
+- Tone: `--bright 1.68 --glow 0.76 --cols 90`. No HUD or soundtrack.
+- Use `--still 0,5,8.15,12.6` to preview stages without encoding.
+- All MP4 entry points share the silent encoder. The destination is replaced
+  only after the staged encode succeeds.
+
 ## Workflow for a new clip
 
 1. Copy the source into `input/` under a clean ASCII name; SHA256-verify.
@@ -143,6 +230,26 @@ bright corner words are drawn as real typography:
 8. Keep each render in its own tracked artwork folder (e.g. `currents-cover/`)
    with its preview GIF, and link it from the README gallery table.
 
+## Workflow for a new picture
+
+1. Keep the original where it is; never overwrite it. Copy under a clean ASCII
+   name into `input/` if the filename has Unicode.
+2. Render stills at 2–3 densities with `--still`, view them, pick the density.
+   180 cols is the sweet spot (cells divide 1080 exactly); 200+ leaves black
+   margins and 140 loses the eyes.
+3. Judge in a side-by-side against the source at ~540 px. The subject must be
+   recognisable — hat, ears, eyes, nose, whiskers — not just "texture".
+4. Check tone: a lit photo usually wants `--gamma 1.3–1.5` so the dark
+   background stays black, and `--bright ~1.1` so highlights do not clip white.
+5. Render the GIF, then verify: frame count, 10 ms-rounded delay, `loop=0`,
+   file size, and per-frame delta (mean > 2/255 and ~40% of pixels moving
+   means it is visibly animated, not a still).
+6. Check the seam: delta frame 0 vs last should be no larger than the typical
+   frame delta.
+7. Check motion direction in stills at 0 / 25 / 50 / 75% of the loop: the
+   bright band must move left to right, and the top content row must shift by
+   the hover amplitude.
+
 ## Known pitfalls
 
 - **Too dark / washed out:** usually colour averaging, not exposure. Fix colour
@@ -156,4 +263,10 @@ bright corner words are drawn as real typography:
 - **Cell rounding margins:** `cols*cw` may not equal the canvas width; the
   canvas is padded black. At 200 cols this shows — stay ≤180 unless cw divides
   the canvas width.
+- **GIF glow flicker:** caused by quantising each frame with its own adaptive
+  palette. Use one palette for the whole loop.
+- **Picture looks stretched:** the grid assumes a square source — centre-crop
+  before rendering, never resize to a square.
+- **Picture too white / too flat:** the photo's highlights clip once glow is
+  added. Lower `--bright` before raising `--gamma`, and push `--sat` instead.
 - **Windows shells:** old PowerShell has no `&&`. Use separate calls.

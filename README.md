@@ -1,10 +1,10 @@
-# ASCII Video
+# ASCII Art
 
-Convert any video into a square (1:1) colour ASCII-art video.
+Convert any video or picture into square (1:1) colour ASCII art.
 
 One glyph per cell, chosen by brightness, with slope-matched stroke characters
 on edges, vivid per-cell colour, inner shading inside the glyphs, a soft
-double glow. Output is silent — renders contain no audio track.
+double glow. Video renders are silent — no audio track.
 
 ## GIF Showcase
 
@@ -14,10 +14,19 @@ double glow. Output is silent — renders contain no audio track.
       <a href="currents-cover/"><img src="currents-cover/currents-cover_preview.gif" width="360" height="360" alt="CURRENTS COVER"></a><br>
       <a href="currents-cover/"><b>CURRENTS COVER</b></a>
     </td>
+    <td align="center" valign="top">
+      <a href="christmas-cat/"><img src="christmas-cat/christmas-cat_ascii.gif" width="360" height="360" alt="Christmas Cat"></a><br>
+      <a href="christmas-cat/"><b>CHRISTMAS CAT</b></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="christmas-tree/"><img src="christmas-tree/christmas-tree_ascii-deluxe.gif" width="360" height="360" alt="Christmas Tree"></a><br>
+      <a href="christmas-tree/"><b>CHRISTMAS TREE</b></a>
+    </td>
   </tr>
 </table>
 
-Each artwork folder holds its preview GIF and the rendered MP4.
+Each artwork folder holds its animated GIF. Video artworks also include the
+silent MP4.
 
 ## Requirements
 
@@ -27,8 +36,33 @@ Each artwork folder holds its preview GIF and the rendered MP4.
 
 ## Quick start
 
+Video:
+
 ```
 python src\video_to_ascii.py input\video.mp4 output\video_ascii.mp4 --cols 180
 ```
 
-Output: 1080x1080, 30 fps, silent H.264 video (no audio track).
+Output: 1080×1080 silent H.264 video at the source frame rate.
+
+Picture:
+
+```
+python src\image_to_ascii.py input\photo.jpg output\photo_ascii.gif --cols 180
+```
+
+Output: 800×800 looping GIF (36 frames by default) — a smooth band of light
+flows left to right while the art hovers over its own glow, so it is never a
+frozen frame.
+
+Procedural winter tree (no input footage):
+
+```
+python christmas-tree/tree_scene.py output/christmas-tree_ascii-deluxe.mp4
+```
+
+Output: a 13-second, 1080×1080 silent scene at 30 fps. Use
+`--still 0,5,8.15,12.6` to preview its stages.
+
+For a staged reveal based on the original Christmas tree footage, use
+`python christmas-tree/tree_to_ascii.py input/tree.mp4 output/source-tree.mp4`.
+That converter's crop and masking are tuned to that clip.
