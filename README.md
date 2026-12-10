@@ -46,6 +46,14 @@ Output: 800×800 looping GIF (36 frames by default) — a smooth band of light
 flows left to right while the art hovers over its own glow, so it is never a
 frozen frame.
 
+To rerender the Christmas Cat snowfall, download the
+[original cat GIF](https://github.com/T-RexBytes/aschii-art/blob/b34fa99/christmas-cat/christmas-cat_ascii.gif)
+to `input/cat-original.gif`, then run:
+
+```
+python christmas-cat/refine_cat.py --input input/cat-original.gif --output output/christmas-cat_ascii.gif
+```
+
 Procedural winter tree (no input footage):
 
 ```
