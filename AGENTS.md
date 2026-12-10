@@ -8,10 +8,10 @@ changing code. The converter is a single file: `src/video_to_ascii.py`.
 1. **Output stays 1:1.** Canvas is square (1080x1080 by default). Cell pixel
    aspect is fixed at 9x14, so `rows = round(cols * 9/14)` for a square source;
    padding/cropping to the canvas happens once, at the end.
-2. **Code only in git — one exception.** Source videos, full renders and scratch
-   files must never be committed; they live in git-ignored folders
-   (`input/`, `currents-cover/`, `work/`). The sole exception is the small
-   preview GIF in `currents-cover/`, which is tracked so the README can show it.
+2. **Code plus artwork folders in git.** Source videos and scratch files must
+   never be committed; they live in git-ignored folders (`input/`, `work/`).
+   Each finished artwork gets its own tracked folder (e.g. `currents-cover/`)
+   holding its preview GIF and rendered MP4, shown in the README gallery.
 3. **Original code only.** Techniques may be borrowed and reimplemented; another
    project's source must never be copied or pasted in. Licence terms of any
    reference project must be checked before using its output.
@@ -135,7 +135,8 @@ bright corner words are drawn as real typography:
 6. Full render; verify with ffprobe, frame extraction, luma/chroma comparison
    against the source, `blackdetect`, and `volumedetect`.
 7. Generate a small preview GIF (fps=12, half size) next to the render.
-8. Keep deliverables in their own folder (e.g. `currents-cover/`), git-ignored.
+8. Keep each render in its own tracked artwork folder (e.g. `currents-cover/`)
+   with its preview GIF, and link it from the README gallery table.
 
 ## Known pitfalls
 

@@ -6,7 +6,18 @@ One glyph per cell, chosen by brightness, with slope-matched stroke characters
 on edges, vivid per-cell colour, inner shading inside the glyphs, a soft
 double glow, and the original audio.
 
-[![ASCII preview](currents-cover/currents-cover_preview.gif)](currents-cover/currents-cover_preview.gif)
+## Artworks
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="currents-cover/"><img src="currents-cover/currents-cover_preview.gif" width="360" height="360" alt="CURRENTS COVER"></a><br>
+      <a href="currents-cover/"><b>CURRENTS COVER</b></a>
+    </td>
+  </tr>
+</table>
+
+Each artwork folder holds its preview GIF and the rendered MP4.
 
 ```
 video.mp4 ──ffmpeg──► raw frames ──► character grid ──► glyph atlas ──► ffmpeg ──► ascii.mp4
@@ -76,7 +87,7 @@ source's own colour, inside the automatically detected bounding boxes.
 ```
 src\video_to_ascii.py   the converter (this is the whole project)
 input\                  source videos        (git-ignored)
-currents-cover\         finished renders (preview GIF tracked; MP4 local only)
+currents-cover\         artwork renders: preview GIF + MP4 (tracked)
 ```
 
 See `AGENTS.md` for the full technique notes and working rules.

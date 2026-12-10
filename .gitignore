@@ -5,8 +5,6 @@ __pycache__/
 # media & scratch: this repo tracks code only, never footage or renders
 input/
 work/
-currents-cover/*
-!currents-cover/*.gif
 output/
 /*.webm
 /*.mp4
