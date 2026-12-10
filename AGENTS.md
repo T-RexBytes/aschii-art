@@ -25,12 +25,17 @@ changing code. The converter is a single file: `src/video_to_ascii.py`.
 7. **Verify before claiming done:** probe the output (codec/size/fps/duration),
    extract frames at several timestamps, view them, and measure mean luma and
    chroma against the source frame. Numbers first, adjectives second.
-8. **Check audio:** confirm an audio stream exists and is not silent
-   (`volumedetect` mean should be well above -40 dB).
+8. **Silent output, always.** Renders must contain **no audio stream** — ever.
+   Never map, copy or re-encode source audio. Verify with ffprobe that the
+   only stream is video. (Project rule: no sound in any future work.)
 9. **Git:** branch `main`, identity must be the GitHub noreply address
    (`<id>+T-RexBytes@users.noreply.github.com`) — a private email makes the
-   remote reject the push (GH007). Commit only code/docs; confirm with
-   `git status` that no media is staged.
+   remote reject the push (GH007). Confirm with `git status` that exactly the
+   intended files are staged (code, docs, artwork-folder media only).
+   **Commit messages use only three prefixes:** `feat:` (new capability or
+   behaviour change), `docs:` (README/AGENTS/documentation changes),
+   `ref:` (internal refactor, no behaviour change). No free-form subjects.
+   Split commits by type so each message matches its contents.
 
 ## Pipeline (per frame)
 
@@ -118,9 +123,9 @@ bright corner words are drawn as real typography:
 ### 8. Encoding
 
 - Pipe raw RGB24 into ffmpeg: `libx264 -preset medium -crf 17 -pix_fmt yuv420p
-  -movflags +faststart`, audio re-encoded to AAC 192k (Opus-in-MP4 has poor
-  player support; never `-c:a copy` from a WebM source). `-shortest` guards sync.
-- Probe first (`ffprobe`) for width/height/fps/audio presence; fps comes from
+  -movflags +faststart`, mapping video only (`-map 0:v`). Output is silent by
+  rule (rule 8): never add an audio stream, whatever the source contains.
+- Probe first (`ffprobe`) for width/height/fps; fps comes from
   `avg_frame_rate`, not an assumption.
 
 ## Workflow for a new clip
@@ -132,8 +137,8 @@ bright corner words are drawn as real typography:
 4. Render stills at 2–3 densities (e.g. 120 / 160 / 180 cols) and both modes;
    pick by viewing, not by guessing. Fine line art usually wants 160–200.
 5. 2-second test encode; verify streams/duration.
-6. Full render; verify with ffprobe, frame extraction, luma/chroma comparison
-   against the source, `blackdetect`, and `volumedetect`.
+6. Full render; verify with ffprobe (video stream only), frame extraction,
+   luma/chroma comparison against the source, and `blackdetect`.
 7. Generate a small preview GIF (fps=12, half size) next to the render.
 8. Keep each render in its own tracked artwork folder (e.g. `currents-cover/`)
    with its preview GIF, and link it from the README gallery table.
