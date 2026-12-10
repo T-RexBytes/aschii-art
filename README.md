@@ -15,6 +15,7 @@ double glow. Video renders are silent — no audio track.
 </p>
 <p align="center">
   <a href="snowman/" title="Snowman: Winter Postcard"><img src="snowman/snowman-winter-postcard.gif" width="31%" alt="Snowman: Winter Postcard"></a>
+  <a href="chistmas-bear/" title="Christmas Bear"><img src="chistmas-bear/christmas-bear_ascii.gif" width="31%" alt="Christmas Bear"></a>
 </p>
 
 Each artwork folder holds its animated GIF. Video artworks also include the
