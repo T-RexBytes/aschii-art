@@ -9,8 +9,12 @@ Pipeline: ffmpeg pipe (decode) -> per-cell colour/luma grids (NumPy)
 Technique: glyph atlas, slope-based strokes, density ramp, inner shading, double glow.
 Requires: numpy, Pillow, ffmpeg on PATH.
 """
-import argparse, json, subprocess, sys
+import argparse
+import json
+import subprocess
+from fractions import Fraction
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -28,21 +32,60 @@ def probe(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_streams",
                           "-of", "json", str(path)], capture_output=True, text=True, check=True)
     v = next(s for s in json.loads(out.stdout)["streams"] if s["codec_type"] == "video")
-    fps = eval(v["avg_frame_rate"])  # e.g. "30/1"
+    try:
+        fps = float(Fraction(v["avg_frame_rate"]))
+    except (ValueError, ZeroDivisionError) as exc:
+        raise ValueError(f"Invalid average frame rate for {path}") from exc
+    if fps <= 0:
+        raise ValueError(f"Invalid average frame rate for {path}")
     return v["width"], v["height"], fps
 
 
+def encode_silent_video(frames, output, width, height, fps, crf):
+    """Pipe RGB24 frames to H.264 and publish the file only on success."""
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".ascii-", dir=output.parent) as directory:
+        staged = Path(directory) / output.name
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+               "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
+               "-map", "0:v:0", "-an", "-c:v", "libx264", "-preset", "medium",
+               "-crf", str(crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+               str(staged)]
+        count = 0
+        with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
+            try:
+                for count, frame in enumerate(frames, 1):
+                    encoder.stdin.write(frame.tobytes())
+                encoder.stdin.close()
+            except BrokenPipeError as exc:
+                raise RuntimeError("ffmpeg stopped while encoding the video") from exc
+            finally:
+                if not encoder.stdin.closed and encoder.poll() is None:
+                    encoder.kill()
+            if encoder.wait():
+                raise RuntimeError("ffmpeg failed to encode the video")
+        if not count:
+            raise ValueError("No frames to encode")
+        staged.replace(output)
+    return count
+
+
 def decode_frames(path, w, h):
-    cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-f", "rawvideo",
+    cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-map", "0:v:0", "-f", "rawvideo",
            "-pix_fmt", "rgb24", "-"]
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
-    n = w * h * 3
-    while True:
-        buf = p.stdout.read(n)
-        if len(buf) < n:
-            break
-        yield np.frombuffer(buf, np.uint8).reshape(h, w, 3)
-    p.wait()
+    frame_size = w * h * 3
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE) as decoder:
+        try:
+            while chunk := decoder.stdout.read(frame_size):
+                if len(chunk) != frame_size:
+                    raise RuntimeError("ffmpeg produced an incomplete RGB frame")
+                yield np.frombuffer(chunk, np.uint8).reshape(h, w, 3)
+            if decoder.wait():
+                raise RuntimeError("ffmpeg failed to decode the video")
+        finally:
+            if decoder.poll() is None:
+                decoder.kill()
 
 
 def decode_at(path, t, w, h):
@@ -216,7 +259,7 @@ class Renderer:
                     + np.asarray(layer, float) * 1.05)
         return Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
 
-    def render(self, frame, lo, hi):
+    def render(self, frame, lo, hi, phase=None):
         col = self.grids(frame)
         peak = self.colour_grid(frame)                     # vivid per-cell colour
         if self.state is None:
@@ -270,14 +313,23 @@ class Renderer:
             shade = (1 - self.inner) + self.inner * (0.5 + fn)
             art = art * shade[..., None]
         art = art * self.bright
+        if phase is not None:                               # picture loop: laminar flow
+            yy, xx = np.mgrid[0:self.gh, 0:self.gw]
+            # smooth horizontal bands travelling left -> right; the slight row
+            # shear makes the layers slide past each other (laminar, not turbulent)
+            f = xx / self.gw - phase - 0.15 * (yy / self.gh)
+            bands = (0.5 + 0.5 * np.sin(2 * np.pi * f)) ** 2
+            art = art * (0.84 + 0.30 * bands)[..., None]
 
         img = Image.fromarray(np.clip(art * 255, 0, 255).astype(np.uint8))
         if self.glow > 0:                                   # ref double glow
+            g = self.glow * (1.0 if phase is None
+                             else 0.88 + 0.24 * (0.5 + 0.5 * np.sin(2 * np.pi * phase)))
             tight = img.resize((self.gw // 4, self.gh // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2))
             wide = tight.resize((self.gw // 8, self.gh // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3))
             arr = np.asarray(img, float)
-            arr += np.asarray(tight.resize((self.gw, self.gh), Image.BILINEAR), float) * 0.75 * self.glow
-            arr += np.asarray(wide.resize((self.gw, self.gh), Image.BILINEAR), float) * 0.45 * self.glow
+            arr += np.asarray(tight.resize((self.gw, self.gh), Image.BILINEAR), float) * 0.75 * g
+            arr += np.asarray(wide.resize((self.gw, self.gh), Image.BILINEAR), float) * 0.45 * g
             img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
         if self.corner_text and self.text_boost > 0:        # crisp typography over the art
@@ -333,29 +385,27 @@ def main():
 
     if not a.output:
         ap.error("output path required (or use --still)")
+    if Path(a.input).resolve() == Path(a.output).resolve():
+        ap.error("input and output must be different files")
 
     # pass 1: clip-wide fixed contrast percentiles (anti-flicker)
     samples = []
     for i, fr in enumerate(decode_frames(a.input, src_w, src_h)):
         if i % 10 == 0:
             samples.append((r.grids(fr) @ BT709).ravel())
-    lo, hi = np.percentile(np.concatenate(samples), 1), np.percentile(np.concatenate(samples), 99)
+    if not samples:
+        ap.error("the source contains no decodable frames")
+    lo, hi = np.percentile(np.concatenate(samples), [1, 99])
     print(f"contrast lo={lo:.3f} hi={hi:.3f}")
 
     # pass 2: render -> encode pipe (silent by rule: never map audio)
-    enc = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-           "-s", f"{a.width}x{a.height}", "-r", str(fps), "-i", "-"]
-    enc += ["-map", "0:v"]
-    enc += ["-c:v", "libx264", "-preset", "medium", "-crf", str(a.crf),
-            "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-shortest", str(a.output)]
-    p = subprocess.Popen(enc, stdin=subprocess.PIPE)
-    n = 0
-    for fr in decode_frames(a.input, src_w, src_h):
-        p.stdin.write(r.render(fr, lo, hi).astype(np.uint8).tobytes())
-        n += 1
-        if n % 60 == 0:
-            print(f"frame {n} ...", flush=True)
-    p.stdin.close(); p.wait()
+    def rendered_frames():
+        for i, frame in enumerate(decode_frames(a.input, src_w, src_h), 1):
+            yield r.render(frame, lo, hi).astype(np.uint8)
+            if i % 60 == 0:
+                print(f"frame {i} ...", flush=True)
+
+    n = encode_silent_video(rendered_frames(), a.output, a.width, a.height, fps, a.crf)
     print(f"done: {n} frames -> {a.output}")
 
 

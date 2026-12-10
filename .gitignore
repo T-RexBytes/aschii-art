@@ -2,13 +2,27 @@
 __pycache__/
 *.py[cod]
 
-# media & scratch: this repo tracks code only, never footage or renders
+# Source media, render scratch space, and local archives
 input/
 work/
 output/
 /*.webm
 /*.mp4
 /*.mkv
+/*.jpg
+/*.jpeg
+/*.png
+
+# Track finished artwork and its scripts; ignore other files in these folders.
+/christmas-cat/*
+!/christmas-cat/christmas-cat_ascii.gif
+/christmas-tree/*
+!/christmas-tree/christmas-tree_ascii-deluxe.gif
+!/christmas-tree/christmas-tree_ascii-deluxe.mp4
+!/christmas-tree/tree_scene.py
+!/christmas-tree/tree_to_ascii.py
+christmas-tree-scene/
+chistmas-bear/chistmas-bear.jpg
 
 # local tooling
 .venv/
