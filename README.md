@@ -8,22 +8,11 @@ double glow. Video renders are silent — no audio track.
 
 ## GIF Showcase
 
-<table>
-  <tr>
-    <td align="center" valign="top">
-      <a href="currents-cover/"><img src="currents-cover/currents-cover_preview.gif" width="360" height="360" alt="CURRENTS COVER"></a><br>
-      <a href="currents-cover/"><b>CURRENTS COVER</b></a>
-    </td>
-    <td align="center" valign="top">
-      <a href="christmas-cat/"><img src="christmas-cat/christmas-cat_ascii.gif" width="360" height="360" alt="Christmas Cat"></a><br>
-      <a href="christmas-cat/"><b>CHRISTMAS CAT</b></a>
-    </td>
-    <td align="center" valign="top">
-      <a href="christmas-tree/"><img src="christmas-tree/christmas-tree_ascii-deluxe.gif" width="360" height="360" alt="Christmas Tree"></a><br>
-      <a href="christmas-tree/"><b>CHRISTMAS TREE</b></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="currents-cover/" title="Currents Cover"><img src="currents-cover/currents-cover_preview.gif" width="175" alt="Currents Cover"></a>
+  <a href="christmas-cat/" title="Christmas Cat"><img src="christmas-cat/christmas-cat_ascii.gif" width="175" alt="Christmas Cat"></a>
+  <a href="christmas-tree/" title="Christmas Tree"><img src="christmas-tree/christmas-tree_ascii-deluxe.gif" width="175" alt="Christmas Tree"></a>
+</p>
 
 Each artwork folder holds its animated GIF. Video artworks also include the
 silent MP4.
