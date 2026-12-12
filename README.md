@@ -4,7 +4,7 @@ Convert any video or picture into square (1:1) colour ASCII art.
 
 One glyph per cell, chosen by brightness, with slope-matched stroke characters
 on edges, vivid per-cell colour, inner shading inside the glyphs, a soft
-double glow. Video renders are silent — no audio track.
+double glow. Video renders are silent no audio track.
 
 ## GIF Showcase
 
