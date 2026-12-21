@@ -8,32 +8,32 @@ double glow. Video renders are silent no audio track.
 
 ## GIF Showcase
 
-<table align="center" border="1" cellspacing="0" cellpadding="8">
+<table align="center" border="1" cellspacing="0" cellpadding="6">
   <tr>
     <td align="center">
-      <a href="currents-cover/currents-cover_preview.gif"><img src="currents-cover/currents-cover_preview.gif" width="300" alt="Currents Cover — animated ASCII GIF"></a><br>
+      <a href="currents-cover/currents-cover_preview.gif"><img src="currents-cover/currents-cover_preview.gif" width="240" alt="Currents Cover — animated ASCII GIF"></a><br>
       <a href="currents-cover/currents-cover_preview.gif"><b>Currents Cover</b></a>
     </td>
     <td align="center">
-      <a href="christmas-cat/christmas-cat_ascii.gif"><img src="christmas-cat/christmas-cat_ascii.gif" width="300" alt="Christmas Cat — animated ASCII GIF"></a><br>
+      <a href="christmas-cat/christmas-cat_ascii.gif"><img src="christmas-cat/christmas-cat_ascii.gif" width="240" alt="Christmas Cat — animated ASCII GIF"></a><br>
       <a href="christmas-cat/christmas-cat_ascii.gif"><b>Christmas Cat</b></a>
     </td>
     <td align="center">
-      <a href="christmas-tree/christmas-tree_ascii-deluxe.gif"><img src="christmas-tree/christmas-tree_ascii-deluxe.gif" width="300" alt="Christmas Tree — animated ASCII GIF"></a><br>
+      <a href="christmas-tree/christmas-tree_ascii-deluxe.gif"><img src="christmas-tree/christmas-tree_ascii-deluxe.gif" width="240" alt="Christmas Tree — animated ASCII GIF"></a><br>
       <a href="christmas-tree/christmas-tree_ascii-deluxe.gif"><b>Christmas Tree</b></a>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="snowman/snowman-winter-postcard.gif"><img src="snowman/snowman-winter-postcard.gif" width="300" alt="Snowman: Winter Postcard — animated ASCII GIF"></a><br>
+      <a href="snowman/snowman-winter-postcard.gif"><img src="snowman/snowman-winter-postcard.gif" width="240" alt="Snowman: Winter Postcard — animated ASCII GIF"></a><br>
       <a href="snowman/snowman-winter-postcard.gif"><b>Snowman: Winter Postcard</b></a>
     </td>
     <td align="center">
-      <a href="chistmas-bear/christmas-bear_ascii.gif"><img src="chistmas-bear/christmas-bear_ascii.gif" width="300" alt="Christmas Bear — animated ASCII GIF"></a><br>
+      <a href="chistmas-bear/christmas-bear_ascii.gif"><img src="chistmas-bear/christmas-bear_ascii.gif" width="240" alt="Christmas Bear — animated ASCII GIF"></a><br>
       <a href="chistmas-bear/christmas-bear_ascii.gif"><b>Christmas Bear</b></a>
     </td>
     <td align="center">
-      <a href="lain/lain-ascii.gif"><img src="lain/lain-ascii.gif" width="300" alt="Club Cyberia Lain — animated ASCII GIF"></a><br>
+      <a href="lain/lain-ascii.gif"><img src="lain/lain-ascii.gif" width="240" alt="Club Cyberia Lain — animated ASCII GIF"></a><br>
       <a href="lain/lain-ascii.gif"><b>Club Cyberia Lain</b></a>
     </td>
   </tr>
