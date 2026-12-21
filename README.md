@@ -8,15 +8,36 @@ double glow. Video renders are silent no audio track.
 
 ## GIF Showcase
 
-<p align="center">
-  <a href="currents-cover/" title="Currents Cover"><img src="currents-cover/currents-cover_preview.gif" width="31%" alt="Currents Cover"></a>
-  <a href="christmas-cat/" title="Christmas Cat"><img src="christmas-cat/christmas-cat_ascii.gif" width="31%" alt="Christmas Cat"></a>
-  <a href="christmas-tree/" title="Christmas Tree"><img src="christmas-tree/christmas-tree_ascii-deluxe.gif" width="31%" alt="Christmas Tree"></a>
-</p>
-<p align="center">
-  <a href="snowman/" title="Snowman: Winter Postcard"><img src="snowman/snowman-winter-postcard.gif" width="31%" alt="Snowman: Winter Postcard"></a>
-  <a href="chistmas-bear/" title="Christmas Bear"><img src="chistmas-bear/christmas-bear_ascii.gif" width="31%" alt="Christmas Bear"></a>
-</p>
+<table align="center" border="1" cellspacing="0" cellpadding="8">
+  <tr>
+    <td align="center">
+      <a href="currents-cover/currents-cover_preview.gif"><img src="currents-cover/currents-cover_preview.gif" width="300" alt="Currents Cover — animated ASCII GIF"></a><br>
+      <a href="currents-cover/currents-cover_preview.gif"><b>Currents Cover</b></a>
+    </td>
+    <td align="center">
+      <a href="christmas-cat/christmas-cat_ascii.gif"><img src="christmas-cat/christmas-cat_ascii.gif" width="300" alt="Christmas Cat — animated ASCII GIF"></a><br>
+      <a href="christmas-cat/christmas-cat_ascii.gif"><b>Christmas Cat</b></a>
+    </td>
+    <td align="center">
+      <a href="christmas-tree/christmas-tree_ascii-deluxe.gif"><img src="christmas-tree/christmas-tree_ascii-deluxe.gif" width="300" alt="Christmas Tree — animated ASCII GIF"></a><br>
+      <a href="christmas-tree/christmas-tree_ascii-deluxe.gif"><b>Christmas Tree</b></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="snowman/snowman-winter-postcard.gif"><img src="snowman/snowman-winter-postcard.gif" width="300" alt="Snowman: Winter Postcard — animated ASCII GIF"></a><br>
+      <a href="snowman/snowman-winter-postcard.gif"><b>Snowman: Winter Postcard</b></a>
+    </td>
+    <td align="center">
+      <a href="chistmas-bear/christmas-bear_ascii.gif"><img src="chistmas-bear/christmas-bear_ascii.gif" width="300" alt="Christmas Bear — animated ASCII GIF"></a><br>
+      <a href="chistmas-bear/christmas-bear_ascii.gif"><b>Christmas Bear</b></a>
+    </td>
+    <td align="center">
+      <a href="lain/lain-ascii.gif"><img src="lain/lain-ascii.gif" width="300" alt="Club Cyberia Lain — animated ASCII GIF"></a><br>
+      <a href="lain/lain-ascii.gif"><b>Club Cyberia Lain</b></a>
+    </td>
+  </tr>
+</table>
 
 Each artwork folder holds its animated GIF. Video artworks also include the
 silent MP4.
