@@ -31,7 +31,12 @@ changing code. Two converters, both thin wrappers over one renderer:
 8. **Silent output, always.** Renders must contain **no audio stream** — ever.
    Never map, copy or re-encode source audio. Verify with ffprobe that the
    only stream is video. (Project rule: no sound in any future work.)
-9. **Git:** branch `main`, identity must be the GitHub noreply address
+10. **No up-and-down motion, ever.** Never add a hover/bob/vertical-oscillation
+    effect to any render: the artwork stays locked in place and motion comes
+    from glyphs and light, never from vertical displacement. (The legacy
+    `--hover` in the picture converter, section 9, predates this rule — do not
+    extend it to new scripts or artwork.)
+11. **Git:** branch `main`, identity must be the GitHub noreply address
    (`<id>+T-RexBytes@users.noreply.github.com`) — a private email makes the
    remote reject the push (GH007). Confirm with `git status` that exactly the
    intended files are staged (code, docs, artwork-folder media only).
