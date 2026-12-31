@@ -39,8 +39,7 @@ double glow. Video renders are silent no audio track.
   </tr>
 </table>
 
-Each artwork folder holds its animated GIF. Video artworks also include the
-silent MP4.
+Each artwork folder holds its animated GIF. Video artworks also include the MP4.
 
 ## License
 
