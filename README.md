@@ -37,6 +37,12 @@ double glow. Video renders are silent no audio track.
       <a href="lain/lain-ascii.gif"><b>Club Cyberia Lain</b></a>
     </td>
   </tr>
+  <tr>
+    <td colspan="3" align="center">
+      <a href="lain-cat/lain-cat_ascii.gif"><img src="lain-cat/lain-cat_ascii.gif" width="33%" alt="Lain and the Black Cat — animated ASCII GIF"></a><br>
+      <a href="lain-cat/lain-cat_ascii.gif"><b>Lain and the Black Cat</b></a>
+    </td>
+  </tr>
 </table>
 
 Each artwork folder holds its animated GIF. Video artworks also include the MP4.
