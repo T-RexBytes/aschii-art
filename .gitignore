@@ -25,6 +25,10 @@ output/
 christmas-tree-scene/
 chistmas-bear/chistmas-bear.jpg
 /snowman/chirstmas-snowman.jpg
+/lain-cat/*
+!/lain-cat/lain-cat_ascii.gif
+!/lain-cat/lain-cat_ascii.mp4
+!/lain-cat/lain_cat_to_ascii.py
 
 # local tooling
 .venv/
